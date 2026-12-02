@@ -1,24 +1,25 @@
+
 class Solution {
 public:
     double myPow(double x, int n) {
-        long long p = n;
-        long double base = x;
-        long double ans = 1.0L;
+        long long power = n;
 
-        if (p < 0) {
-            base = 1.0L / base;
-            p = -p;
+        if (power < 0)
+            power = -power;
+
+        double ans = 1.0;
+
+        while (power > 0) {
+            if (power % 2 == 1)
+                ans *= x;
+
+            x *= x;
+            power /= 2;
         }
 
-        while (p > 0) {
-            if (p & 1LL) {
-                ans *= base;
-            }
+        if (n < 0)
+            return 1.0 / ans;
 
-            base *= base;
-            p >>= 1;
-        }
-
-        return (double)ans;
+        return ans;
     }
 };
